@@ -121,6 +121,34 @@ ResultSet rs = psmt.executeQuery();
 ```
 Plain JDBC가 아닌 SpringJdbcTemplate이나 jDBI, Hibernate, JPA 등에 쿼리와 바인딩할 파라미터를 넘겨서 쿼리를 실행할 수도 있다.
 
+## Parameter Binding
+동적 쿼리 생성의 핵심은 동적으로 문자열을 만드는 것이 아니라, 동적으로 생성된 문자열에 JDBC 쿼리 파라미터를 어떻게 매칭시키느냐에 있다.
+
+### `${param(변수)}~를 통한 `?` 출력과 파라미터 바인딩
+MyBatis에서 `#{변수}` 역할을 하는 것이 여기서 `${param(변수)}`이다.
+```freemareker
+${param(변수)}
+```
+위 구문은 실제로는 Prepared Statement Positional Parameter인 물음표(`?`) 하나만 출력한다.
+```
+?
+```
+하지만, 이와 동시에 `변수`의 값이 순서대로 저장되어 동적 QL 생성이 종료되면 `DynamicQuery.getParameters()` 로는 `java.util.List<Object>` 객체 형태를, `DynamicQuery.getParameterArray()`로는 동일 데이터를 객체 배열(`Object[]`) 형태를 얻을 수 있게 된다.
+이렇게 생성된 파라미터 리스트/배열을 가지고 `PreparedStatement` 에 순서대로 파라미터로 지정하면 된다.
+
+Plain JDBC `PreparedStatement`는 `DynaimcQuery.bindParameters(PreparedStatement preparedStatement)` 메소드를 통해 바인딩을 자동으로 해줄 수도 있다.
+
+### 문자열 직접출력
+파라미터 바인딩을 하지 않고 변수의 문자열 형태를 직접 출력하는 것은 프리마커의 기본 변수 출력 방식을 사용한다.
+```freemarker
+${변수}
+```
+변수의 내용이 문자열로 있는 그대로 출력된다.
+물론 이 경우, SQL Injection 등의 위험이 있기 때문에 철저하게 검증된 데이터에 한해서만 이 방식을 사용해야 한다.
+보통의 경우에는 사용해서는 안된다.
+
+프리마커 `Configuration` 객체 설정시에 `freemarkerConfiguration.setNumberFormat("0.######")`을 호출하지 않으면 숫자가 쉼표가 찍힌 형태(`123,456,789`)로 출력되어 SQL 문법에 어긋나게 되므로 매우 주의해야 한다.
+
 ## Freemarker Template 지시자(Directive)
 기본적으로 당연히 모든 프리마커 의 템플릿 구문을 사용할 수 있다.
 이에 관해서는 [Freemarker Manual](http://freemarker.incubator.apache.org/docs/index.html) 을 참조한다.
