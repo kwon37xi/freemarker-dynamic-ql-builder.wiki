@@ -34,19 +34,15 @@ import kr.pe.kwonnam.freemarkerdynamicqlbuilder.FreemarkerDynamicQlBuilderFactor
 Configuration freemarkerConfiguration = new Configuration(Configuration.VERSION_2_3_23);
 freemarkerConfiguration.setClassForTemplateLoading(AbstractFreemarkerDynamicQlBuilderTest.class, "/META-INF/dynamicqls");
 freemarkerConfiguration.setDefaultEncoding("UTF-8");
-freemarkerConfiguration.setNumberFormat("0.######"); // 숫자형을 쉼표없이 숫자만 출력하게 포미팅
-freemarkerConfiguration.setTemplateUpdateDelayMilliseconds(3600000L);
-freemarkerConfiguration.setCacheStorage(new MruCacheStorage(500, 5000)); // 성능 향상을 위한 캐시 설정
+
+// 숫자형을 쉼표없이 숫자만 출력하게 포미팅
+freemarkerConfiguration.setNumberFormat("0.######");
+// 템플릿 파일 변경 체크 주기를 1시간으로 설정
+freemarkerConfiguration.setTemplateUpdateDelayMilliseconds(3600000L); // ms 단위
+// 성능 향상을 위한 캐시 설정
+freemarkerConfiguration.setCacheStorage(new MruCacheStorage(500, 5000));
 
 // Freemarker 설정을 가지고 FreemarkerDynamicQlBuilder 객체를 생성한다.
 FreemarkerDynamicQlBuilder builder = new FreemarkerDynamicQlBuilderFactory(freemarkerConfiguration)
-		.addParameterConverter("booleanTo10", new BooleanToNumberParameterConverter(1, 0))
-		.addParameterConverter("booleanToYN", new BooleanToStringParameterConverter("Y", "N"))
-		.addParameterConverter("booleanToTF", new BooleanToStringParameterConverter("T", "F"))
-		.addParameterConverter("dateToString", new DateToStringParameterConverter("yyyy-MM-dd HH:mm:ss"))
-		.addParameterConverter("enumToName", new EnumToNameParameterConverter())
-		.addParameterConverter("enumToOrdinal", new EnumToOrdinalParameterConverter())
-		.addParameterConverter("dateToSqlDate", new DateToSqlDateParameterConverter())
-		.addParameterConverter("dateToSqlTime", new DateToSqlTimeParameterConverter())
 		.getFreemarkerDynamicQlBuilder();
 ```
