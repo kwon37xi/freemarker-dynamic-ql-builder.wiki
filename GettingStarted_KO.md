@@ -8,6 +8,9 @@
 * Java 6+
 * 의존성이 [freemarker](http://freemarker.org) 2.3.23+와 [slf4j](http://www.slf4j.org/) 단 두개뿐인 가벼운 동적 쿼리 생성 툴이다.
 
+## 최신 버전
+[![kr.pe.kwonnam.jspMaven Central](https://maven-badges.herokuapp.com/maven-central/kr.pe.kwonnam.freemarkerdynamicqlbuilder/freemarker-dynamic-ql-builder/badge.svg)](https://maven-badges.herokuapp.com/maven-central/kr.pe.kwonnam.freemarkerdynamicqlbuilder/freemarker-dynamic-ql-builder)
+
 ## Gradle 의존성 설정
 ```groovy
 compile 'kr.pe.kwonnam.freemarkerdynamicqlbuilder:freemarker-dynamic-ql-builder:{version}'
