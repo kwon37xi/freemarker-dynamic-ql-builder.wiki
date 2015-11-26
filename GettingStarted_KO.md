@@ -39,19 +39,19 @@ import kr.pe.kwonnam.freemarkerdynamicqlbuilder.FreemarkerDynamicQlBuilderFactor
 // ...
 
 // 자신이 원하는 대로 Freemarker 설정을 해준다.
-Configuration freemarkerConfiguration = new Configuration(Configuration.VERSION_2_3_23);
-freemarkerConfiguration.setClassForTemplateLoading(AbstractFreemarkerDynamicQlBuilderTest.class, "/META-INF/dynamicqls");
-freemarkerConfiguration.setDefaultEncoding("UTF-8");
+Configuration cfg = new Configuration(Configuration.VERSION_2_3_23);
+cfg.setClassForTemplateLoading(AbstractFreemarkerDynamicQlBuilderTest.class, "/META-INF/dynamicqls");
+cfg.setDefaultEncoding("UTF-8");
 
 // 숫자형을 쉼표없이 숫자만 출력하게 포미팅
-freemarkerConfiguration.setNumberFormat("0.######");
+cfg.setNumberFormat("0.######");
 // 템플릿 파일 변경 체크 주기를 1시간으로 설정
-freemarkerConfiguration.setTemplateUpdateDelayMilliseconds(3600000L); // ms 단위
+cfg.setTemplateUpdateDelayMilliseconds(3600000L); // ms 단위
 // 성능 향상을 위한 캐시 설정
-freemarkerConfiguration.setCacheStorage(new MruCacheStorage(500, 5000));
+cfg.setCacheStorage(new MruCacheStorage(500, 5000));
 
 // Freemarker 설정을 가지고 FreemarkerDynamicQlBuilder 객체를 생성한다.
-FreemarkerDynamicQlBuilder qlDynamicBuilder = new FreemarkerDynamicQlBuilderFactory(freemarkerConfiguration)
+FreemarkerDynamicQlBuilder qlDynamicBuilder = new FreemarkerDynamicQlBuilderFactory(cfg)
 		// 중간에 기타 설정들..
 		.getFreemarkerDynamicQlBuilder();
 ```
@@ -151,7 +151,7 @@ ${변수}
 물론 이 경우, SQL Injection 등의 위험이 있기 때문에 철저하게 검증된 데이터에 한해서만 이 방식을 사용해야 한다.
 보통의 경우에는 사용해서는 안된다.
 
-프리마커 `Configuration` 객체 설정시에 `freemarkerConfiguration.setNumberFormat("0.######")`을 호출하지 않으면 숫자가 쉼표가 찍힌 형태(`123,456,789`)로 출력되어 SQL 문법에 어긋나게 되므로 매우 주의해야 한다.
+프리마커 `Configuration` 객체 설정시에 `cfg.setNumberFormat("0.######")`을 호출하지 않으면 숫자가 쉼표가 찍힌 형태(`123,456,789`)로 출력되어 SQL 문법에 어긋나게 되므로 매우 주의해야 한다.
 
 ## Freemarker Template 지시자(Directive)
 기본적으로 당연히 모든 프리마커 의 템플릿 구문을 사용할 수 있다.
