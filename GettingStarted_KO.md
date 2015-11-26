@@ -40,7 +40,7 @@ import kr.pe.kwonnam.freemarkerdynamicqlbuilder.FreemarkerDynamicQlBuilderFactor
 
 // 자신이 원하는 대로 Freemarker 설정을 해준다.
 Configuration cfg = new Configuration(Configuration.VERSION_2_3_23);
-cfg.setClassForTemplateLoading(AbstractFreemarkerDynamicQlBuilderTest.class, "/META-INF/dynamicqls");
+cfg.setClassForTemplateLoading(this.getClass(), "/META-INF/dynamicqls");
 cfg.setDefaultEncoding("UTF-8");
 
 // 숫자형을 쉼표없이 숫자만 출력하게 포미팅
@@ -278,13 +278,12 @@ user_id IS NOT NULL
 
 이러한 역할을 하는 객체 변환기를 `kr.pe.kwonnam.freemarkerdynamicqlbuilder.paramconverter.ParameterConverter` 인터페이스를 구현하여 만들고 `FreemarkerDynamicQlBuilder` 생성 설정시에 등록해주면,
 ```java
-FreemarkerDynamicQlBuilder dynamicQlBuilder = new FreemarkerDynamicQlBuilderFactory(freemarkerConfiguration)
-		.addParameterConverter("booleanToYN", new BooleanToStringParameterConverter("Y", "N"))
-		.addParameterConverter("booleanToTF", new BooleanToStringParameterConverter("T", "F"))
-		.addParameterConverter("dateToString", new DateToStringParameterConverter("yyyy-MM-dd HH:mm:ss"))
-		.addParameterConverter("dateToSqlTime", new DateToSqlTimeParameterConverter())
+FreemarkerDynamicQlBuilder dynamicQlBuilder = 
+    new FreemarkerDynamicQlBuilderFactory(freemarkerConfiguration)
+        .addParameterConverter("booleanToYN", new BooleanToStringParameterConverter("Y", "N"))
+        .addParameterConverter("dateToString", new DateToStringParameterConverter("yyyy-MM-dd HH:mm:ss"))
 		// ....
-.getFreemarkerDynamicQlBuilder();
+        .getFreemarkerDynamicQlBuilder();
 ```
 이제 템플릿에서 다음처럼 `${param(변수,"parameterConverterName")}` 으로 호출해주면 변수가 컨버터를 거쳐 변환된 상태로 파라미터 목록에 저장되게 된다.
 ```
