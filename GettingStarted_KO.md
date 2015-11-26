@@ -1,5 +1,5 @@
 
-# freemarker-dynamic-ql-builder 시작하기
+# Freemarker Dynamic QL Builder 시작하기
 
 [freemarker-dynamic-ql-builder](https://github.com/kwon37xi/freemarker-dynamic-ql-builder) 를 사용하면 Java에서 동적으로 SQL, JPQL, HQL 등을 생성하고 JDBC 쿼리 파라미터를 바인딩해줄 수 있다. 이제부터 나오는 QL은 SQL, JPQL, HQL 등을 의미한다. 이는 쿼리 문자열과 파라미터 목록 생성의 역할만 하고 쿼리의 실행은 다른 것에게 맡긴다.
 
