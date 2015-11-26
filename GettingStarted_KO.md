@@ -24,7 +24,7 @@ compile 'kr.pe.kwonnam.freemarkerdynamicqlbuilder:freemarker-dynamic-ql-builder:
 </dependency>
 ```
 
-## Builder 객체 설정
+## FreemarkerDynamicQlBuilder 객체 설정
 먼저 프리마커 `Configuration` 객체를 입맛대로 생성하고, 이를 사용하여 `FreemarkerDynamicQlBuilder` 객체를 생성한다.
 
 최종 생성된 `FreemarkerDynamicQlBuilder` 객체를 SpringFramework Bean으로 등록해서 Spring과 함께 사용하면된다.
