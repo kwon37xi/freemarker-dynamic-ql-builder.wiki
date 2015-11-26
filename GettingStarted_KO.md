@@ -51,7 +51,7 @@ cfg.setTemplateUpdateDelayMilliseconds(3600000L); // ms 단위
 cfg.setCacheStorage(new MruCacheStorage(500, 5000));
 
 // Freemarker 설정을 가지고 FreemarkerDynamicQlBuilder 객체를 생성한다.
-FreemarkerDynamicQlBuilder qlDynamicBuilder = new FreemarkerDynamicQlBuilderFactory(cfg)
+FreemarkerDynamicQlBuilder dynamicQlBuilder = new FreemarkerDynamicQlBuilderFactory(cfg)
 		// 중간에 기타 설정들..
 		.getFreemarkerDynamicQlBuilder();
 ```
@@ -92,7 +92,7 @@ Map<String,Object> dataModel = new HashMap<String,Object>();
 dataModel.put("user", user);
 dataModel.put("userIds", new int[]{100, 200, 300});
 
-DynamicQuery dynamicQuery = = qlDynamicBuilder.buildQuery("users/select", dataModel);
+DynamicQuery dynamicQuery = = dynamicQlBuilder.buildQuery("users/select", dataModel);
 // dynamicQuery 에 생성된 QL과 파리머터 목록이 들어 있다.
 ```
 이 명령을 실행하고나서 `dynamicQuery` 객체를 살펴보면 쿼리 실행에 필요한 SQL 문자열과, Positional Parameter(물음표, `?`)에 바인딩 될 파라미터 객체들의 리스트 혹은 배열을 얻을 수 있게 된다.
@@ -142,6 +142,21 @@ ${param(변수)}
 
 Plain JDBC `PreparedStatement`는 `DynaimcQuery.bindParameters(PreparedStatement preparedStatement)` 메소드를 통해 바인딩을 자동으로 해줄 수도 있다.
 
+### JPQL/HQL Positional Parameter
+JPA의 JPQL과 Hibernate의 HQL은 `?인덱스` 형태로 파라미터를 지정하는 것이 표준이다. HQL은 `?`도 지원하긴 하지만 앞으로 해당 파라미터 형태는 삭제할 예정이라고 한다.
+
+`FreemarkerDynamicQlBuilder#buildQuery()`의 마지막 인자(`withPositionalIndex`)를 `true`로 지정하면 모든 파라미터 뒤에 숫자가 붙게 된다.
+```java
+DynamicQuery dynamicQuery = dynamicQlBuilder.buildQuery(queryTemplateName, dataModel, true);
+```
+예를 들어 다음과 같이 템플릿을 작성하였다면
+```freemarker
+${param(변수1)}, ${param(변수2)}, ${param(변수3)}
+```
+출력된 결과는 다음과 같은 형태가 된다.
+```freemarker
+?1, ?2, ?3
+```
 ### 문자열 직접출력
 파라미터 바인딩을 하지 않고 변수의 문자열 형태를 직접 출력하는 것은 프리마커의 기본 변수 출력 방식을 사용한다.
 ```freemarker
