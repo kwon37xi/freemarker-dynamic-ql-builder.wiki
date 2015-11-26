@@ -166,6 +166,9 @@ MyBatis의 `<where>`와 같은 역할을 한다. SQL의 동적 `WHERE` 조건 �
 
 ```freemarker
 <@ql.where>
+    <#if user.name?has_content>
+    name = ${param(user.name)}
+    </#if>
     <#if user.birthyear gt 0>
     AND birthyear = ${param(user.birthyear)}
     </#if>
@@ -224,7 +227,7 @@ MyBatis의 `<trim>`과 같은 역할을 한다. 범용으로 사용할 수 있�
 
 예제는 `<@ql.where>`와 `<@ql.set>` 참조.
 
-## IN 절의 처리
+### IN 절의 처리
 MyBatis에는 `foreach` 구문이 있는데, Freemarker는 이미 이와 같은 역할을 할 수 있는 훨씬 더 유연한 지시자가 존재한다. 그래서 `foreach`는 따로 만들지 않고 다음과 같이 구현하면 된다. 
 
 `userIds = new int[] {1,2,3,4,5}` 라고 할 때,
