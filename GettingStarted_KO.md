@@ -128,11 +128,11 @@ Plain JDBC가 아닌 SpringJdbcTemplate이나 jDBI, Hibernate, JPA 등에 쿼리
 
 프리마커의 기본 지시자 외에도, [MyBatis의 지시자](http://mybatis.org/mybatis-3/ko/)들을 흉내내어 쿼리 작성을 편리하게 도와주도록 하였다.
 
-## `<@ql.where>`
-MyBatis의 `<where>`와 같은 역할을 한다. 아래와 같은 구문이 있을 때 지시자 안의 내용이 
-
+### `<@ql.where>`
+MyBatis의 `<where>`와 같은 역할을 한다. SQL의 동적 `WHERE` 조건 생성시 사용한다. 아래와 같은 구문이 있을 때 모든 앞 뒤 공백을 제거하고 지시자 안의 내용이 
 * 공백이 아닌 문자열을 포함한다면 `WHERE ` 를 추가하고 처음 나오는 `AND `, `and `, `OR `, `or `를 삭제한다.
 * 모두 공백(빈칸, 새줄기호 등)이라면 아무것도 출력하지 않는다.
+
 ```freemarker
 <@ql.where>
     <#if user.birthyear gt 0>
@@ -142,17 +142,56 @@ MyBatis의 `<where>`와 같은 역할을 한다. 아래와 같은 구문이 있�
     AND employeeType = ${param(user.employeeType, 'enumToName')}
     </#if>
 </@ql.where>
+
+==>
+WHERE
+birthyear = ?
+AND employeeType = ?
 ```
 이 내용은 `<@ql.trim>`으로 할 경우 다음과 동일하다.
 ```freemarker
-<@ql.trim prefix="WHERE " prefixOverrides=["AND ","and ", "OR ", "or "]>
+<@ql.trim prefix="WHERE " prefixOverrides=["AND ", "and ", "OR ", "or "]>
   기타 내용들
 </@ql.trim>
 ```
 
-## `<@ql.set>`
+### `<@ql.set>`
+MyBatis의 `<set>`와 같은 역할을 한다. SQL의 동적 `UPDATE`문 생성시 함께 사용한다. 아래와 같은 구문이 있을 때 모든 앞 뒤 공백을 제거하고 지시자 안의 내용이 
+* 공백이 아닌 문자열을 포함한다면 `SET ` 를 추가하고 공백을 제외하고 맨 마지막에 나오는 쉼표(`,`)를 제거한다.
+* 모두 공백(빈칸, 새줄기호 등)이라면 아무것도 출력하지 않는다.
 
-## `<@ql.trim>`
+```freemarker
+UPDATE sometable
+<@ql.set>
+    <#if user.name??>name = ${param(user.name)},</#if>
+    <#if user.birthyear gt 0>birthyear = ${param(user.birthyear)},</#if>
+    <#if user.employeeType??>employeeType = ${para(user.employyType)}</#if>
+</@ql.set>
+
+==>
+UPDATE sometable
+SET
+    name = ?,
+    birthyear = ?
+```
+이 내용은 `<@ql.trim>`으로 할 경우 다음과 동일하다.
+```freemarker
+UPDATE sometable
+<@ql.trim prefix="SET " suffixOverrides=[","]>
+  기타 내용들
+</@ql.trim>
+```
+
+### `<@ql.trim>`
+MyBatis의 `<trim>`과 같은 역할을 한다. 범용으로 사용할 수 있다.
+
+* 기본적으로는 해당 지시자 않에 생성된 문자열의 앞뒤 공백을 모두 제거한다.
+* `prefix="문자열"` : trim 결과가 공백이 아닌 문자열을 포함할 경우, 생성된 문자열 맨 앞에 해당 문자열을 추가한다.
+* `suffix="문자열"` : trim 결과가 공백이 아닌 문자열을 포함할 경우, 생성된 문자열 맨 뒤에 해당 문자열을 추가한다.
+* `prefixOverrides=["문자열1", "문자열2"]` : trim 결과가 공백이 아닌 문자열을 포함할 경우, 생성된 문자열의 맨 앞에 배열로 지정된 문자열들 중 하나가 나오면 이를 삭제한다. 첫번째 매칭만 삭제한다.
+* `suffixOverrides=["문자열1", "문자열2"]` : trim 결과가 공백이 아닌 문자열을 포함할 경우, 생성된 문자열의 맨 뒤에 배열로 지정된 문자열들 중 하나가 나오면 이를 삭제한다. 첫번째 매칭만 삭제한다.
+
+예제는 `<@ql.where>`와 `<@ql.set>` 참조.
 
 ## IN 절의 처리
 MyBatis에는 `foreach` 구문이 있는데, Freemarker는 이미 이와 같은 역할을 할 수 있는 훨씬 더 유연한 지시자가 존재한다. 그래서 `foreach`는 따로 만들지 않고 다음과 같이 구현하면 된다. `userIds = new int[] {1,2,3,4,5}` 라고 할 때,
