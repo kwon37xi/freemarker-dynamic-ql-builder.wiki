@@ -178,9 +178,8 @@ MyBatis의 `<where>`와 같은 역할을 한다. SQL의 동적 `WHERE` 조건 �
 </@ql.where>
 
 ==>
-WHERE
-birthyear = ?
-AND employeeType = ?
+WHERE birthyear = ?
+    AND employeeType = ?
 ```
 이 내용은 `<@ql.trim>`으로 할 경우 다음과 동일하다.
 ```freemarker
@@ -204,8 +203,7 @@ UPDATE sometable
 
 ==>
 UPDATE sometable
-SET
-    name = ?,
+SET name = ?,
     birthyear = ?
 ```
 이 내용은 `<@ql.trim>`으로 할 경우 다음과 동일하다.
