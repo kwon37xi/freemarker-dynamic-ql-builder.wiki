@@ -117,7 +117,7 @@ dynamicQuery.getQueryParameterArray()
 
 이제 이것을 가지고 `PreparedStatement`에 배열을 `for`문 돌면서 바인딩하거나 아래와 같이 간편하게 바인딩 할 수 도 있다.
 ```java
-PreparedStatement psmt = connection.prepareCall(dynamicQuery.getQueryString());
+PreparedStatement psmt = connection.prepareStatement(dynamicQuery.getQueryString());
 dynamicQuery.bindParameters(psmt);
 
 ResultSet rs = psmt.executeQuery();
