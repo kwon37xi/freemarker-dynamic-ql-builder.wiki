@@ -274,7 +274,7 @@ user_id IS NOT NULL
 
 예를들면 Java Date 객체이지만 DB Column은 `2015/12/25` 같은 형태의 문자열일 수도 있고, Java Enum을 문자 혹은 숫자로 저장하고 싶거나, Boolean을 `Y|N` 혹은 `T|F` 로 저장할 때도 있다.
 
-혹은 동일 객체라 하더라도 포맷을 변경하길 원할 때도 있다. 예를들면 `Date`객체이지만 어떨 때는 날짜 부분만, 어떨 때는 시간 부분만 파라미터로 넘겨야 할 때도 있다.
+혹은 동일 객체라 하더라도 데이터의 값을 변경하길 원할 때도 있다. 예를들면 `Date`객체이지만 어떨 때는 날짜 부분만, 어떨 때는 시간 부분만 파라미터로 넘겨야 할 때도 있다.
 
 이러한 역할을 하는 객체 변환기를 `kr.pe.kwonnam.freemarkerdynamicqlbuilder.paramconverter.ParameterConverter` 인터페이스를 구현하여 만들고 `FreemarkerDynamicQlBuilder` 생성 설정시에 등록해주면,
 ```java
