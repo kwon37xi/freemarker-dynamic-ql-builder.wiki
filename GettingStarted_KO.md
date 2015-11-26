@@ -1,3 +1,4 @@
+
 # freemarker-dynamic-ql-builder 시작하기
 
 [freemarker-dynamic-ql-builder](https://github.com/kwon37xi/freemarker-dynamic-ql-builder) 를 사용하면 Java에서 동적으로 SQL, JPQL, HQL 등을 생성하고 JDBC 쿼리 파라미터를 바인딩해줄 수 있다. 이제부터 나오는 QL은 SQL, JPQL, HQL 등을 의미한다. 이는 쿼리 문자열과 파라미터 목록 생성의 역할만 하고 쿼리의 실행은 다른 것에게 맡긴다.
@@ -60,7 +61,7 @@ FreemarkerDynamicQlBuilder dynamicQlBuilder = new FreemarkerDynamicQlBuilderFact
 동적으로 QL을 생성하려면 프리마커 `Configuration` 에서 지정한 경로상에 디렉토리를 만들고 파일을 확장자가 `.ql.ftl`로 끝나게 생성해준다.
 
 위의 설정에서는 CLASSPATH 내의 `/META-INF/dynamicqls` 디렉토리를 템플릿 Home으로 지정하였으므로 `/META-INF/dynamicqls/users/select.ql.ftl` 을 생성했다고 간주하면,
-```freemarker
+```sql
 SELECT *
 FROM somewhere
 <@ql.where>
@@ -151,16 +152,16 @@ DynamicQuery dynamicQuery =
     dynamicQlBuilder.buildQuery(queryTemplateName, dataModel, true);
 ```
 예를 들어 다음과 같이 템플릿을 작성하였다면
-```freemarker
+```sql
 ${param(변수1)}, ${param(변수2)}, ${param(변수3)}
 ```
 출력된 결과는 다음과 같은 형태가 된다.
-```freemarker
+```sql
 ?1, ?2, ?3
 ```
 ### 문자열 직접출력
 파라미터 바인딩을 하지 않고 변수의 문자열 형태를 직접 출력하는 것은 프리마커의 기본 변수 출력 방식을 사용한다.
-```freemarker
+```sql
 ${변수}
 ```
 변수의 내용이 문자열로 있는 그대로 출력된다.
@@ -180,7 +181,7 @@ MyBatis의 `<where>`와 같은 역할을 한다. SQL의 동적 `WHERE` 조건 �
 * 공백이 아닌 문자열을 포함한다면 `WHERE ` 를 추가하고 처음 나오는 `AND `, `and `, `OR `, `or `를 삭제한다.
 * 모두 공백(빈칸, 새줄기호 등)이라면 아무것도 출력하지 않는다.
 
-```freemarker
+```sql
 <@ql.where>
     <#if user.name?has_content>
     name = ${param(user.name)}
@@ -198,7 +199,7 @@ WHERE birthyear = ?
     AND employeeType = ?
 ```
 이 내용은 `<@ql.trim>`으로 할 경우 다음과 동일하다.
-```freemarker
+```sql
 <@ql.trim prefix="WHERE " prefixOverrides=["AND ", "and ", "OR ", "or "]>
   기타 내용들
 </@ql.trim>
@@ -209,7 +210,7 @@ MyBatis의 `<set>`와 같은 역할을 한다. SQL의 동적 `UPDATE`문 생성�
 * 공백이 아닌 문자열을 포함한다면 `SET ` 를 추가하고 공백을 제외하고 맨 마지막에 나오는 쉼표(`,`)를 제거한다.
 * 모두 공백(빈칸, 새줄기호 등)이라면 아무것도 출력하지 않는다.
 
-```freemarker
+```sql
 UPDATE sometable
 <@ql.set>
     <#if user.name??>name = ${param(user.name)},</#if>
@@ -223,7 +224,7 @@ SET name = ?,
     birthyear = ?
 ```
 이 내용은 `<@ql.trim>`으로 할 경우 다음과 동일하다.
-```freemarker
+```sql
 UPDATE sometable
 <@ql.trim prefix="SET " suffixOverrides=[","]>
   기타 내용들
@@ -246,7 +247,7 @@ MyBatis에는 `foreach` 구문이 있는데, Freemarker는 이미 이와 같은 
 
 `userIds = new int[] {1,2,3,4,5}` 라고 할 때,
 
-```freemarker
+```sql
 WHERE
 <#list userIds!>
 user_id in (<#items as userId>${param(userId)}<#sep>,</#sep></#items>)
