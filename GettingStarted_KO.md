@@ -88,7 +88,6 @@ Map<String,Object> dataModel = new HashMap<String,Object>();
 dataModel.put("user", user);
 dataModel.put("userIds", new int[]{100, 200, 300});
 
-
 DynamicQuery dynamicQuery = = qlDynamicBuilder.buildQuery("users/select", dataModel);
 // dynamicQuery 에 생성된 QL과 파리머터 목록이 들어 있다.
 ```
@@ -194,6 +193,28 @@ MyBatis의 `<trim>`과 같은 역할을 한다. 범용으로 사용할 수 있�
 예제는 `<@ql.where>`와 `<@ql.set>` 참조.
 
 ## IN 절의 처리
-MyBatis에는 `foreach` 구문이 있는데, Freemarker는 이미 이와 같은 역할을 할 수 있는 훨씬 더 유연한 지시자가 존재한다. 그래서 `foreach`는 따로 만들지 않고 다음과 같이 구현하면 된다. `userIds = new int[] {1,2,3,4,5}` 라고 할 때,
+MyBatis에는 `foreach` 구문이 있는데, Freemarker는 이미 이와 같은 역할을 할 수 있는 훨씬 더 유연한 지시자가 존재한다. 그래서 `foreach`는 따로 만들지 않고 다음과 같이 구현하면 된다. 
+
+`userIds = new int[] {1,2,3,4,5}` 라고 할 때,
+
 ```freemarker
+WHERE
+<#list userIds!>
+user_id in (<#items as userId>${param(userId)}<#sep>,</#sep></#items>)
+<#else>
+user_id IS NOT NULL
+</#list>
 ```
+`userIds`에 값이 존재하면 다음과 같이 된다.
+```sql
+WHERE
+user_id in (?, ?, ?, ?, ?)
+```
+
+`userIds`가 `null`이거나 빈 List 혹은 배열이면 `<#else>` 구문뒤가 실행된다.
+```SQL
+WHERE
+user_id IS NOT NULL
+```
+물론 `<#else>`는 생략 가능하다. 
+자세한 것은 프리마커 문서를 참조한다.
