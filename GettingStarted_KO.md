@@ -140,14 +140,15 @@ ${param(변수)}
 하지만, 이와 동시에 `변수`의 값이 순서대로 저장되어 동적 QL 생성이 종료되면 `DynamicQuery.getParameters()` 로는 `java.util.List<Object>` 객체 형태를, `DynamicQuery.getParameterArray()`로는 동일 데이터를 객체 배열(`Object[]`) 형태를 얻을 수 있게 된다.
 이렇게 생성된 파라미터 리스트/배열을 가지고 `PreparedStatement` 에 순서대로 파라미터로 지정하면 된다.
 
-Plain JDBC `PreparedStatement`는 `DynaimcQuery.bindParameters(PreparedStatement preparedStatement)` 메소드를 통해 바인딩을 자동으로 해줄 수도 있다.
+Plain JDBC `PreparedStatement`는 `DynaimcQuery.bindParameters(PreparedStatement)` 메소드를 통해 바인딩을 자동으로 해줄 수도 있다.
 
 ### JPQL/HQL Positional Parameter
 JPA의 JPQL과 Hibernate의 HQL은 `?인덱스` 형태로 파라미터를 지정하는 것이 표준이다. HQL은 `?`도 지원하긴 하지만 앞으로 해당 파라미터 형태는 삭제할 예정이라고 한다.
 
 `FreemarkerDynamicQlBuilder#buildQuery()`의 마지막 인자(`withPositionalIndex`)를 `true`로 지정하면 모든 파라미터 뒤에 숫자가 붙게 된다.
 ```java
-DynamicQuery dynamicQuery = dynamicQlBuilder.buildQuery(queryTemplateName, dataModel, true);
+DynamicQuery dynamicQuery = 
+    dynamicQlBuilder.buildQuery(queryTemplateName, dataModel, true);
 ```
 예를 들어 다음과 같이 템플릿을 작성하였다면
 ```freemarker
