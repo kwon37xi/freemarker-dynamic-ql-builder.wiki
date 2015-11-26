@@ -153,7 +153,7 @@ DynamicQuery dynamicQuery =
 ```
 예를 들어 다음과 같이 템플릿을 작성하였다면
 ```sql
-${param(변수1)}, ${param(변수2)}, ${param(변수3)}
+${param(변수하나)}, ${param(변수둘)}, ${param(변수셋)}
 ```
 출력된 결과는 다음과 같은 형태가 된다.
 ```sql
