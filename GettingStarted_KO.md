@@ -1,6 +1,6 @@
 # freemarker-dynamic-ql-builder 시작하기
 
-freemarker-dynamic-ql-builder 를 사용하면 Java에서 동적으로 SQL, JPQL, HQL 등을 생성하고 JDBC 쿼리 파라미터를 바인딩해줄 수 있다.
+freemarker-dynamic-ql-builder 를 사용하면 Java에서 동적으로 SQL, JPQL, HQL 등을 생성하고 JDBC 쿼리 파라미터를 바인딩해줄 수 있다. 이제부터 나오는 QL은 SQL, JPQL, HQL 등을 의미한다.
 
 의존성이 [freemarker](http://freemarker.org) 2.3.23+와 [slf4j](http://www.slf4j.org/) 단 두개뿐인 가벼운 동적 쿼리 생성 툴이다.
 
@@ -44,5 +44,32 @@ freemarkerConfiguration.setCacheStorage(new MruCacheStorage(500, 5000));
 
 // Freemarker 설정을 가지고 FreemarkerDynamicQlBuilder 객체를 생성한다.
 FreemarkerDynamicQlBuilder builder = new FreemarkerDynamicQlBuilderFactory(freemarkerConfiguration)
+		// 중간에 기타 설정들..
 		.getFreemarkerDynamicQlBuilder();
+```
+
+## Dynamic QL Template의 생성.
+동적으로 QL을 생성하려면 프리마커 `Configuration` 에서 지정한 경로상에 디렉토리를 만들고 파일을 확장자가 `.ql.ftl`로 끝나게 생성해준다.
+
+위의 설정에서는 CLASSPATH 내의 `/META-INF/dynamicqls` 디렉토리를 템플릿 홈으로 지정하였으므로 `/META-INF/dynamicqls/users/select.ql.ftl` 을 생성했다고 간주하면,
+```freemarker
+SELECT *
+FROM somewhere
+<@ql.where>
+    <#if user.name?has_content>
+    name = ${param(user.name)}
+    </#if>
+    <#if user.birthyear gt 0>
+    AND birthyear = ${param(user.birthyear)}
+    </#if>
+    <#if user.employeeType??>
+    AND employeeType = ${param(user.employeeType, 'enumToName')}
+    </#if>
+    <#list userIds!>
+    AND userId IN (<#items as userId>${param(userId)}<#sep>,</#sep></#items>)
+    </#list>
+</@ql.where>
+
+ORDER BY userId
+LIMIT 10
 ```
