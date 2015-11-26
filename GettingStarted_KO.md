@@ -121,3 +121,11 @@ ResultSet rs = psmt.executeQuery();
 // ...
 ```
 Plain JDBC가 아닌 SpringJdbcTemplate이나 jDBI, Hibernate, JPA 등에 쿼리와 바인딩할 파라미터를 넘겨서 쿼리를 실행할 수도 있다.
+
+## Freemarker Template 지시자(Directive)
+기본적으로 당연히 모든 프리마커 의 템플릿 구문을 사용할 수 있다.
+이에 관해서는 [Freemarker Manual](http://freemarker.incubator.apache.org/docs/index.html) 을 참조한다.
+
+프리마커의 기본 지시자 외에도, [MyBatis의 지시자](http://mybatis.org/mybatis-3/ko/)들을 흉내내어 쿼리 작성을 편리하게 도와주도록 하였다.
+
+## `<@ql.where>`
