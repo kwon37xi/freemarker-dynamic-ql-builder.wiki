@@ -128,7 +128,7 @@ Plain JDBC가 아닌 SpringJdbcTemplate이나 jDBI, Hibernate, JPA 등에 쿼리
 ## Parameter Binding
 동적 쿼리 생성의 핵심은 동적으로 문자열을 만드는 것이 아니라, 동적으로 생성된 문자열에 JDBC 쿼리 파라미터를 어떻게 매칭시키느냐에 있다.
 
-### `${param(변수)}~를 통한 `?` 출력과 파라미터 바인딩
+### `${param(변수)}`를 통한 `?` 출력과 파라미터 바인딩
 MyBatis에서 `#{변수}` 역할을 하는 것이 여기서 `${param(변수)}`이다.
 ```freemareker
 ${param(변수)}
