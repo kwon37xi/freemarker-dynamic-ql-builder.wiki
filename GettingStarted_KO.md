@@ -10,14 +10,14 @@
 
 ## Gradle 의존성 설정
 ```groovy
-compile 'kr.pe.kwonnam.freemarkerdynamicqlbuilder:freemarker-dynamic-ql-builder:0.2'
+compile 'kr.pe.kwonnam.freemarkerdynamicqlbuilder:freemarker-dynamic-ql-builder:{version}'
 ```
 ## Maven 의존성 설정
 ```xml
 <dependency>
     <groupId>kr.pe.kwonnam.freemarkerdynamicqlbuilder</groupId>
     <artifactId>freemarker-dynamic-ql-builder</artifactId>
-    <version>0.2</version>
+    <version>{version}</version>
 </dependency>
 ```
 
