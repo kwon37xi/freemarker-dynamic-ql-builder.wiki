@@ -94,7 +94,7 @@ dataModel.put("user", user);
 dataModel.put("userIds", new int[]{100, 200, 300});
 
 DynamicQuery dynamicQuery = dynamicQlBuilder.buildQuery("users/select", dataModel);
-// dynamicQuery 에 생성된 QL과 파리머터 목록이 들어 있다.
+// dynamicQuery 에 생성된 QL과 파라미터 목록이 들어 있다.
 ```
 이 명령을 실행하고나서 `dynamicQuery` 객체를 살펴보면 쿼리 실행에 필요한 SQL 문자열과, Positional Parameter(물음표, `?`)에 바인딩 될 파라미터 객체들의 리스트 혹은 배열을 얻을 수 있게 된다.
 
