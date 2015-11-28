@@ -4,7 +4,7 @@ You can use [freemarker-dynamic-ql-builder](https://github.com/kwon37xi/freemark
 
 After building QL and binding parameters' list/array, you can run the QL with Plain JDBC [PreparedStatement](https://docs.oracle.com/javase/6/docs/api/java/sql/PreparedStatement.html) or [SpringFramework JdbcTemplate](https://docs.spring.io/spring/docs/current/javadoc-api/org/springframework/jdbc/core/JdbcTemplate.html), [JDBI](http://jdbi.org/), JPA, [Hibernate](http://hibernate.org/) and etc.
 
-## What Freemarker Dyanmic QL Builder do
+## What Freemarker Dyanmic QL Builder DO
 * Building query string easily with Freemarker template
 * Building query binding parameters
 
