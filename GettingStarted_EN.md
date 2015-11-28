@@ -11,6 +11,7 @@ After building QL and binding parameters' list/array, you can run the QL with Pl
 ## What Freemarker Dynamic QL Builder DON'T DO
 * Executing queries
 * Mapping the query result to an object.
+
 => Use JDBC, Spring JdbcTemplate, JDBI, JPA, Hibernate and etc with Freemarker Dynamic QL Builder
 
 ## Requirements
