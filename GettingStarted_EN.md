@@ -36,9 +36,9 @@ compile 'kr.pe.kwonnam.freemarkerdynamicqlbuilder:freemarker-dynamic-ql-builder:
 ```
 
 ## Configure FreemarkerDynamicQlBuilder
-First of all, you need to configure a freemarker's `Configuration` object, and create `FreemarkerDynamicQlBuilder` object with the configuration.
+First of all, you need to configure a freemarker's `Configuration` object, and create a `FreemarkerDynamicQlBuilder` object with the configuration.
 
-You can register the final `FreemarkerDynamicQlBuilder` object as SpringFramework's Bean.
+You can register the final `FreemarkerDynamicQlBuilder` object as a SpringFramework's Bean.
 
 `FreemarkerDynamicQlBuilder` objects are thread safe. But, you must not change the freemarker' `Configuration` object after configuration completed.
 
