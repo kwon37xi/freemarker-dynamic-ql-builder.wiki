@@ -40,7 +40,7 @@ First of all, you need to configure a freemarker's `Configuration` object, and c
 
 You can register the final `FreemarkerDynamicQlBuilder` object as a SpringFramework's Bean.
 
-`FreemarkerDynamicQlBuilder` objects are thread safe. But, you must not change the freemarker' `Configuration` object after configuration completed.
+`FreemarkerDynamicQlBuilder` objects are thread safe. But, you must not change the state of the freemarker's `Configuration` object after configuration completed.
 
 ```java
 import freemarker.template.Configuration;
