@@ -176,6 +176,7 @@ then the result is
 ```sql
 ?1, ?2, ?3
 ```
+
 ### Output string directly
 If you need to output the variable values directly, just use freemarker's default place holder form.
 ```sql
@@ -184,3 +185,147 @@ ${variable}
 But this is not good for SQL, because it can cause SQL Injection. Do it only when you know what you are doing.
 
 Freemarker's default number format is like `123,456,789`. You may want to set freemarker configuration's number format as `0..######` through `cfg.setNumberFormat("0.######")` then the numbers will be printed like `123456789`.
+
+## Freemarker Custom Template Directives
+You can use every freemarker directive. Please refer to  [Freemarker Manual](http://freemarker.incubator.apache.org/docs/index.html).
+
+Some custom directives are added for ease buliding QL. Those directives are inspired by [MyBatis template elements](http://mybatis.org/mybatis-3/dynamic-sql.html).
+
+### `<@ql.where>`
+MyBatis의 `<where>`와 같은 역할을 한다. SQL의 동적 `WHERE` 조건 생성시 사용한다. 아래와 같은 구문이 있을 때 모든 앞 뒤 공백을 제거하고 지시자 안의 내용이 
+* 공백이 아닌 문자열을 포함한다면 `WHERE ` 를 추가하고 처음 나오는 `AND `, `and `, `OR `, `or `를 삭제한다.
+* 모두 공백(빈칸, 새줄기호 등)이라면 아무것도 출력하지 않는다.
+
+```sql
+<@ql.where>
+    <#if user.name?has_content>
+    name = ${param(user.name)}
+    </#if>
+    <#if user.birthyear gt 0>
+    AND birthyear = ${param(user.birthyear)}
+    </#if>
+    <#if user.employeeType??>
+    AND employeeType = ${param(user.employeeType, 'enumToName')}
+    </#if>
+</@ql.where>
+
+==>
+WHERE birthyear = ?
+    AND employeeType = ?
+```
+이 내용은 `<@ql.trim>`으로 할 경우 다음과 동일하다.
+```sql
+<@ql.trim prefix="WHERE " prefixOverrides=["AND ", "and ", "OR ", "or "]>
+  기타 내용들
+</@ql.trim>
+```
+
+### `<@ql.set>`
+MyBatis의 `<set>`와 같은 역할을 한다. SQL의 동적 `UPDATE`문 생성시 함께 사용한다. 아래와 같은 구문이 있을 때 모든 앞 뒤 공백을 제거하고 지시자 안의 내용이 
+* 공백이 아닌 문자열을 포함한다면 `SET ` 를 추가하고 공백을 제외하고 맨 마지막에 나오는 쉼표(`,`)를 제거한다.
+* 모두 공백(빈칸, 새줄기호 등)이라면 아무것도 출력하지 않는다.
+
+```sql
+UPDATE sometable
+<@ql.set>
+    <#if user.name??>name = ${param(user.name)},</#if>
+    <#if user.birthyear gt 0>birthyear = ${param(user.birthyear)},</#if>
+    <#if user.employeeType??>employeeType = ${para(user.employyType)}</#if>
+</@ql.set>
+
+==>
+UPDATE sometable
+SET name = ?,
+    birthyear = ?
+```
+이 내용은 `<@ql.trim>`으로 할 경우 다음과 동일하다.
+```sql
+UPDATE sometable
+<@ql.trim prefix="SET " suffixOverrides=[","]>
+  기타 내용들
+</@ql.trim>
+```
+
+### `<@ql.trim>`
+MyBatis의 `<trim>`과 같은 역할을 한다. 범용으로 사용할 수 있다.
+
+* 기본적으로는 해당 지시자 않에 생성된 문자열의 앞뒤 공백을 모두 제거한다.
+* `prefix="문자열"` : trim 결과가 공백이 아닌 문자열을 포함할 경우, 생성된 문자열 맨 앞에 해당 문자열을 추가한다.
+* `suffix="문자열"` : trim 결과가 공백이 아닌 문자열을 포함할 경우, 생성된 문자열 맨 뒤에 해당 문자열을 추가한다.
+* `prefixOverrides=["문자열1", "문자열2"]` : trim 결과가 공백이 아닌 문자열을 포함할 경우, 생성된 문자열의 맨 앞에 배열로 지정된 문자열들 중 하나가 나오면 이를 삭제한다. 첫번째 매칭만 삭제한다.
+* `suffixOverrides=["문자열1", "문자열2"]` : trim 결과가 공백이 아닌 문자열을 포함할 경우, 생성된 문자열의 맨 뒤에 배열로 지정된 문자열들 중 하나가 나오면 이를 삭제한다. 첫번째 매칭만 삭제한다.
+
+예제는 `<@ql.where>`와 `<@ql.set>` 참조.
+
+### IN 절의 처리
+MyBatis에는 `foreach` 구문이 있는데, Freemarker는 이미 이와 같은 역할을 할 수 있는 훨씬 더 유연한 지시자가 존재한다. 그래서 `foreach`는 따로 만들지 않고 다음과 같이 구현하면 된다. 
+
+`userIds = new int[] {1,2,3,4,5}` 라고 할 때,
+
+```sql
+WHERE
+<#list userIds!>
+user_id in (<#items as userId>${param(userId)}<#sep>,</#sep></#items>)
+<#else>
+user_id IS NOT NULL
+</#list>
+```
+`userIds`에 값이 존재하면 다음과 같이 된다.
+```sql
+WHERE
+user_id in (?, ?, ?, ?, ?)
+```
+
+`userIds`가 `null`이거나 빈 List 혹은 배열이면 `<#else>` 구문뒤가 실행된다.
+```SQL
+WHERE
+user_id IS NOT NULL
+```
+물론 `<#else>`는 생략 가능하다. 
+자세한 것은 프리마커 문서를 참조한다.
+
+## ParameterConverter
+`ParameterConverter`는 파라미터 객체의 값을 다른 타입 혹은 값으로 변경하는 기능을 한다.
+
+객체를 쿼리의 파라미터로 넘길 때 때로는 Java 의 객체 Type과 DB의 Column Type이 다른 경우가 있다.
+
+예를들면 Java Date 객체이지만 DB Column은 `2015/12/25` 같은 형태의 문자열일 수도 있고, Java Enum을 문자 혹은 숫자로 저장하고 싶거나, Boolean을 `Y|N` 혹은 `T|F` 로 저장할 때도 있다.
+
+혹은 동일 객체라 하더라도 데이터의 값을 변경하길 원할 때도 있다. 예를들면 `Date`객체이지만 어떨 때는 날짜 부분만, 어떨 때는 시간 부분만 파라미터로 넘겨야 할 때도 있다.
+
+이러한 역할을 하는 객체 변환기를 `kr.pe.kwonnam.freemarkerdynamicqlbuilder.paramconverter.ParameterConverter` 인터페이스를 구현하여 만들고 `FreemarkerDynamicQlBuilder` 생성 설정시에 등록해주면,
+```java
+FreemarkerDynamicQlBuilder dynamicQlBuilder = 
+    new FreemarkerDynamicQlBuilderFactory(freemarkerConfiguration)
+        .addParameterConverter("booleanToYN", new BooleanToStringParameterConverter("Y", "N"))
+        .addParameterConverter("dateToString", new DateToStringParameterConverter("yyyy-MM-dd HH:mm:ss"))
+		// ....
+        .getFreemarkerDynamicQlBuilder();
+```
+이제 템플릿에서 다음처럼 `${param(변수,"parameterConverterName")}` 으로 호출해주면 변수가 컨버터를 거쳐 변환된 상태로 파라미터 목록에 저장되게 된다.
+```
+${param(today, "dateToString")}
+${param(areYouReady, "booleanToYN")}
+==>
+["2015-12-25 13:21:31", "Y"]
+```
+기본적으로 이미 다음과 같은 `ParameterConverter`들을 미리 만들어 두었다. 객체를 생성하여 등록만 해주면 사용할 수 있다.
+* `BooleanToNumberParameterConverter` : `boolean`을 숫자로 변경한다.
+* `BooleanToStringParameterConverter` : `boolean`을 문자열로 변경한다.
+* `DateToSqlDateParameterConverter` : `java.util.Date`를 `java.sql.Date` 타입으로 변경한다. 날짜 부분만 저장한다.
+* `DateToSqlTimeParameterConverter` : `java.util.Date`를 `java.sql.Time` 타입으로 변경한다. 시간 부분만 저장한다.
+* `DateToStringParameterConverter` : `java.util.Date`를 문자열로 변경한다. 문자열 포맷을 지정해줘야 한다.
+* `EnumToNameParameterConverter` : `enum`을 해당 `name()` 문자열로 변경한다.
+* `EnumToOrdinalParameterConverter` : `enum`을 해당 `ordinal()` 숫자로 변경한다. `enum`의 oridnal을 저장하는 것은 추후 해당 `enum`의 순서 변경이 생기면 버그가 되기 때문에 기본적으로는 해서는 안된다. 정말 필요한지 생각해보고 부득이한 경우에만 DB에 ordinal을 저장해야 한다.
+
+## FreemarkerDynamicQlBuilderFactory
+`FreemarkerDynamicQlBuilderFactory`를 통해 `FreemarkerDynamicQlBuilder` 객체를 생성할 때 줄 수 있는 옵션들을 살펴본다.
+
+* `qlDirectivePrefix("문자열")` : `<@ql.trim>` 등의 사용자 정의 지시자의 prefix를 지정한다. 기본값은 `ql`이다. 템플릿 생성 dataModel Map에 여기 지정된 값을 Key로 하는 데이터는 넣을 수 없다.
+* `paramMethodName("문자열")` : `${param()}`의 `param` 이름을 원하는 대로 지정한다. 기본값은 `param`이다. 템플릿 생성 dataModel Map에 여기 지정된 값을 Key로 하는 데이터는 넣을 수 없다.
+* `queryTemplateNamePostfix("문자열")` : 프리마커 템플릿 파일을 찾을 때 뒤에 붙을 확장자를 지정한다. 기본값은 `.ql.ftl`이다. 템플릿 이름 지정시 이 부분은 빼고 지정한다.
+* `templateModelObjectUnwrapper(TemplateModelObjectUnwrapper객체)` : `${param()}`을 호출하면 Freemarker는 실제 값 객체가 아닌 Freemarker 전용 `TemplateModel`이라는 인터페이스를 구현한 객체로 감싸서 값을 넘겨 준다. 여기서 실제 값을 구할 수 있는 `Unwrapper`를 직접 지정할 수 있다. 기본값은 `TemplateModelObjectUnwrapperDefaultImpl`이다. 기본값을 그냥 두는 것이 좋다.
+* `addParameterConverter("컨버터이름", ParameterConverter객체)` : ParameterConverter를 등록한다.
+* `addAllParameterConverters(Map<String, ParameterConverter>객체)` : 한번에 모든 ParameterConverter를 등록한다.
+* `clearParameterConverters()` : 등록된 모든 ParameterConverter를 삭제한다.
+* `getFreemarkerDynamicQlBuilder()` : 설정에 따라 `FreemarkerDynamicQlBuilder` 객체를 생성한다.
