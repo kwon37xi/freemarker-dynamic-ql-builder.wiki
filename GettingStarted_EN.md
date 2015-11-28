@@ -189,7 +189,7 @@ Freemarker's default number format is like `123,456,789`. You may want to set fr
 ## Freemarker Custom Template Directives
 You can use every freemarker directive. Please refer to  [Freemarker Manual](http://freemarker.incubator.apache.org/docs/index.html).
 
-Some custom directives are added for ease buliding QL. Those directives are inspired by [MyBatis template elements](http://mybatis.org/mybatis-3/dynamic-sql.html).
+Three custom directives are added for ease buliding QL. Those directives are inspired by [MyBatis template elements](http://mybatis.org/mybatis-3/dynamic-sql.html).
 
 ### `<@ql.where>`
 MyBatis의 `<where>`와 같은 역할을 한다. SQL의 동적 `WHERE` 조건 생성시 사용한다. 아래와 같은 구문이 있을 때 모든 앞 뒤 공백을 제거하고 지시자 안의 내용이 
