@@ -11,11 +11,12 @@
 ## 최신 버전
 [![kr.pe.kwonnam.jspMaven Central](https://maven-badges.herokuapp.com/maven-central/kr.pe.kwonnam.freemarkerdynamicqlbuilder/freemarker-dynamic-ql-builder/badge.svg)](https://maven-badges.herokuapp.com/maven-central/kr.pe.kwonnam.freemarkerdynamicqlbuilder/freemarker-dynamic-ql-builder)
 
-## Gradle 의존성 설정
+## 의존성 설정
+### Gradle
 ```groovy
 compile 'kr.pe.kwonnam.freemarkerdynamicqlbuilder:freemarker-dynamic-ql-builder:{version}'
 ```
-## Maven 의존성 설정
+### Maven
 ```xml
 <dependency>
     <groupId>kr.pe.kwonnam.freemarkerdynamicqlbuilder</groupId>
