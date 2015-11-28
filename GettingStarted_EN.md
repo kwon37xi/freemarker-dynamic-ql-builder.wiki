@@ -136,3 +136,51 @@ ResultSet rs = psmt.executeQuery();
 // ...
 ```
 Of course, you can use  SpringJdbcTemplate, JDBI, Hibernate, JPA and etc instead of plain JDBC `PreapredStatement` to execute the query.
+
+## Parameter Binding
+The key feature of this library is not building SQL string but building JDBC binding parameters.
+
+### Outputing  `?` and binding parameters through `${param(variable)}`
+`${param(variable)}` is like `#{variable}` in MyBatis.
+
+```freemareker
+${param(variable)}
+```
+
+This statement just print a question mark(`?`) which is a prepared statement positional parameter.
+```
+?
+```
+At the same time, the `variable` value is added to a List.
+After completing dynamic QL creation, `DynamicQuery.getParameters()` gives binding parameters as a `java.util.List<Object>` object also `DynamicQuery.getParameterArray()` gives the same data as an `Object[]` array.
+
+Now you can bind the parameters List/Array to `PreparedStatement`.
+
+`DynaimcQuery.bindParameters(PreparedStatement)` can bind parameters to `PreparedStatement` automatically.
+
+### JPQL/HQL Positional Parameter
+JPA의 JPQL과 Hibernate의 HQL은 `?인덱스` 형태로 파라미터를 지정하는 것이 표준이다. HQL은 `?`도 지원하긴 하지만 앞으로 해당 파라미터 형태는 삭제할 예정이라고 한다.
+
+`FreemarkerDynamicQlBuilder#buildQuery()`의 마지막 인자(`withPositionalIndex`)를 `true`로 지정하면 모든 파라미터 뒤에 숫자가 붙게 된다.
+```java
+DynamicQuery dynamicQuery = 
+    dynamicQlBuilder.buildQuery(queryTemplateName, dataModel, true);
+```
+예를 들어 다음과 같이 템플릿을 작성하였다면
+```sql
+${param(변수하나)}, ${param(변수둘)}, ${param(변수셋)}
+```
+출력된 결과는 다음과 같은 형태가 된다.
+```sql
+?1, ?2, ?3
+```
+### 문자열 직접출력
+파라미터 바인딩을 하지 않고 변수의 문자열 형태를 직접 출력하는 것은 프리마커의 기본 변수 출력 방식을 사용한다.
+```sql
+${변수}
+```
+변수의 내용이 문자열로 있는 그대로 출력된다.
+물론 이 경우, SQL Injection 등의 위험이 있기 때문에 철저하게 검증된 데이터에 한해서만 이 방식을 사용해야 한다.
+보통의 경우에는 사용해서는 안된다.
+
+프리마커 `Configuration` 객체 설정시에 `cfg.setNumberFormat("0.######")`을 호출하지 않으면 숫자가 쉼표가 찍힌 형태(`123,456,789`)로 출력되어 SQL 문법에 어긋나게 되므로 매우 주의해야 한다.
