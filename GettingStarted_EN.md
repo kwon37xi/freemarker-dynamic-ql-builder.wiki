@@ -68,7 +68,7 @@ FreemarkerDynamicQlBuilder dynamicQlBuilder = new FreemarkerDynamicQlBuilderFact
 ```
 
 ## Simple Dynamic QL Template example
-Dynamic QL template file must be under the directory which is configured in the freemarker `Configuration` object with file extension `.ql.ftl`.
+Dynamic QL freemarker template files must be under the directory which is configured in the freemarker `Configuration` object with file extension `.ql.ftl`.
 
 In the previous configuraiton, template home directory was configured as `/META-INF/dynamicqls` in CLASSPATH, let's create `/META-INF/dynamicqls/users/select.ql.ftl`.
 
