@@ -140,7 +140,7 @@ Of course, you can use  SpringJdbcTemplate, JDBI, Hibernate, JPA and etc instead
 ## Parameter Binding
 The key feature of this library is not building SQL string but building JDBC binding parameters.
 
-### Outputing  `?` and binding parameters through `${param(variable)}`
+### `${param(variable)}`
 `${param(variable)}` is like `#{variable}` in MyBatis.
 
 ```freemareker
@@ -151,7 +151,7 @@ This statement just print a question mark(`?`) which is a prepared statement pos
 ```
 ?
 ```
-At the same time, the `variable` value is added to a List.
+At the same time, the `variable`'s value is added to a List.
 After completing dynamic QL creation, `DynamicQuery.getParameters()` gives binding parameters as a `java.util.List<Object>` object also `DynamicQuery.getParameterArray()` gives the same data as an `Object[]` array.
 
 Now you can bind the parameters List/Array to `PreparedStatement`.
