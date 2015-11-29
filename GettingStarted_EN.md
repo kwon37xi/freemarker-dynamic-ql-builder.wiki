@@ -192,6 +192,7 @@ You can use every freemarker directive. Please refer to  [Freemarker Manual](htt
 Three custom directives are added for ease buliding QL. Those directives are inspired by [MyBatis template elements](http://mybatis.org/mybatis-3/dynamic-sql.html).
 
 ### `<@ql.where>`
+`<@ql.where>` is same as in MyBatis `<where>`. It creates `WHERE` clauses. When you have the following template, if you have 
 MyBatis의 `<where>`와 같은 역할을 한다. SQL의 동적 `WHERE` 조건 생성시 사용한다. 아래와 같은 구문이 있을 때 모든 앞 뒤 공백을 제거하고 지시자 안의 내용이 
 * 공백이 아닌 문자열을 포함한다면 `WHERE ` 를 추가하고 처음 나오는 `AND `, `and `, `OR `, `or `를 삭제한다.
 * 모두 공백(빈칸, 새줄기호 등)이라면 아무것도 출력하지 않는다.
