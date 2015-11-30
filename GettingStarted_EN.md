@@ -216,7 +216,7 @@ WHERE birthyear = ?
 The above example is just the same as the following example by `<@ql.trim>`
 ```sql
 <@ql.trim prefix="WHERE " prefixOverrides=["AND ", "and ", "OR ", "or "]>
-  -- etc..
+  -- ...
 </@ql.trim>
 ```
 
@@ -242,18 +242,18 @@ The above example is just the same as the following example by `<@ql.trim>`
 ```sql
 UPDATE sometable
 <@ql.trim prefix="SET " suffixOverrides=[","]>
-  기타 내용들
+  -- ...
 </@ql.trim>
 ```
 
 ### `<@ql.trim>`
-MyBatis의 `<trim>`과 같은 역할을 한다. 범용으로 사용할 수 있다.
+`<@ql.trim>` is the same as MyBatis' `<trim>`. 
 
-* 기본적으로는 해당 지시자 않에 생성된 문자열의 앞뒤 공백을 모두 제거한다.
-* `prefix="문자열"` : trim 결과가 공백이 아닌 문자열을 포함할 경우, 생성된 문자열 맨 앞에 해당 문자열을 추가한다.
-* `suffix="문자열"` : trim 결과가 공백이 아닌 문자열을 포함할 경우, 생성된 문자열 맨 뒤에 해당 문자열을 추가한다.
-* `prefixOverrides=["문자열1", "문자열2"]` : trim 결과가 공백이 아닌 문자열을 포함할 경우, 생성된 문자열의 맨 앞에 배열로 지정된 문자열들 중 하나가 나오면 이를 삭제한다. 첫번째 매칭만 삭제한다.
-* `suffixOverrides=["문자열1", "문자열2"]` : trim 결과가 공백이 아닌 문자열을 포함할 경우, 생성된 문자열의 맨 뒤에 배열로 지정된 문자열들 중 하나가 나오면 이를 삭제한다. 첫번째 매칭만 삭제한다.
+* Basically, this will remove trim the contents string(removing heading/tailing spaces).
+* `prefix="str"` : If the result of trim is NOT EMPTY, prefix "str" to the contents.
+* `suffix="str"` : If the result of trim is NOT EMPTY, suffix "str" to the contents.
+* `prefixOverrides=["str1", "str2", ...]` : trim 결과가 공백이 아닌 문자열을 포함할 경우, 생성된 문자열의 맨 앞에 배열로 지정된 문자열들 중 하나가 나오면 이를 삭제한다. 첫번째 매칭만 삭제한다.
+* `suffixOverrides=["str1", "str2", ...]` : trim 결과가 공백이 아닌 문자열을 포함할 경우, 생성된 문자열의 맨 뒤에 배열로 지정된 문자열들 중 하나가 나오면 이를 삭제한다. 첫번째 매칭만 삭제한다.
 
 예제는 `<@ql.where>`와 `<@ql.set>` 참조.
 
