@@ -192,10 +192,9 @@ You can use every freemarker directive. Please refer to  [Freemarker Manual](htt
 Three custom directives are added for ease buliding QL. Those directives are inspired by [MyBatis template elements](http://mybatis.org/mybatis-3/dynamic-sql.html).
 
 ### `<@ql.where>`
-`<@ql.where>` is same as the MyBatis' `<where>`. It creates `WHERE` clauses. When you have the following template, if the contents of `<@ql.where>` body after trimming, 
-MyBatis의 `<where>`와 같은 역할을 한다. SQL의 동적 `WHERE` 조건 생성시 사용한다. 아래와 같은 구문이 있을 때 모든 앞 뒤 공백을 제거하고 지시자 안의 내용이 
-* is not empty string, `WHERE ` will be added to the head of contents, and the first appearing `AND `, `and `, `OR `, `or ` will be removed.
-* is empty string, it will return just empty string.
+`<@ql.where>` is the same as MyBatis' `<where>`. It creates `WHERE` clauses. When you have the following template, if the contents of `<@ql.where>` body after trimming, 
+* is NOT EMPTY string, `WHERE ` will be added to the head of contents, and the first appearing `AND `, `and `, `OR `, `or ` will be removed.
+* is EMPTY string, it will return just empty string.
 
 ```sql
 <@ql.where>
@@ -222,9 +221,9 @@ The above example is just the same as the following example by `<@ql.trim>`
 ```
 
 ### `<@ql.set>`
-MyBatis의 `<set>`와 같은 역할을 한다. SQL의 동적 `UPDATE`문 생성시 함께 사용한다. 아래와 같은 구문이 있을 때 모든 앞 뒤 공백을 제거하고 지시자 안의 내용이 
-* 공백이 아닌 문자열을 포함한다면 `SET ` 를 추가하고 공백을 제외하고 맨 마지막에 나오는 쉼표(`,`)를 제거한다.
-* 모두 공백(빈칸, 새줄기호 등)이라면 아무것도 출력하지 않는다.
+`<@ql.set>` is the same as MyBatis' `<set>`. You can use this when you create `UPDATE` clauses. When you have the following template, if the contents of `<@ql.set>` body after trimming,
+* is NOT EMPTY string, `SET ` will be added to the head of contents and the first appearing comma(`,`) in the tail of the contents will be removed.
+* is EMPTY string, it will return just empty string.
 
 ```sql
 UPDATE sometable
@@ -239,7 +238,7 @@ UPDATE sometable
 SET name = ?,
     birthyear = ?
 ```
-이 내용은 `<@ql.trim>`으로 할 경우 다음과 동일하다.
+The above example is just the same as the following example by `<@ql.trim>`
 ```sql
 UPDATE sometable
 <@ql.trim prefix="SET " suffixOverrides=[","]>
