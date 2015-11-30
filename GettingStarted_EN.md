@@ -192,10 +192,10 @@ You can use every freemarker directive. Please refer to  [Freemarker Manual](htt
 Three custom directives are added for ease buliding QL. Those directives are inspired by [MyBatis template elements](http://mybatis.org/mybatis-3/dynamic-sql.html).
 
 ### `<@ql.where>`
-`<@ql.where>` is same as in MyBatis `<where>`. It creates `WHERE` clauses. When you have the following template, if you have 
+`<@ql.where>` is same as the MyBatis' `<where>`. It creates `WHERE` clauses. When you have the following template, if the contents of `<@ql.where>` body after trimming, 
 MyBatis의 `<where>`와 같은 역할을 한다. SQL의 동적 `WHERE` 조건 생성시 사용한다. 아래와 같은 구문이 있을 때 모든 앞 뒤 공백을 제거하고 지시자 안의 내용이 
-* 공백이 아닌 문자열을 포함한다면 `WHERE ` 를 추가하고 처음 나오는 `AND `, `and `, `OR `, `or `를 삭제한다.
-* 모두 공백(빈칸, 새줄기호 등)이라면 아무것도 출력하지 않는다.
+* is not empty string, `WHERE ` will be added to the head of contents, and the first appearing `AND `, `and `, `OR `, `or ` will be removed.
+* is empty string, it will return just empty string.
 
 ```sql
 <@ql.where>
@@ -214,10 +214,10 @@ MyBatis의 `<where>`와 같은 역할을 한다. SQL의 동적 `WHERE` 조건 �
 WHERE birthyear = ?
     AND employeeType = ?
 ```
-이 내용은 `<@ql.trim>`으로 할 경우 다음과 동일하다.
+The above example is just the same as the following example by `<@ql.trim>`
 ```sql
 <@ql.trim prefix="WHERE " prefixOverrides=["AND ", "and ", "OR ", "or "]>
-  기타 내용들
+  -- etc..
 </@ql.trim>
 ```
 
