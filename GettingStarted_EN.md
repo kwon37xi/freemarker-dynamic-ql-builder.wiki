@@ -271,7 +271,7 @@ user_id in (<#items as userId>${param(userId)}<#sep>,</#sep></#items>)
 user_id IS NOT NULL
 </#list>
 ```
-if `userIds` has values,
+if `userIds` are not empty,
 ```sql
 WHERE
 user_id in (?, ?, ?, ?, ?)
