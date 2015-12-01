@@ -322,7 +322,7 @@ ${param(areYouReady, "booleanToYN")}
 * `EnumToOrdinalParameterConverter` : `enum`을 해당 `ordinal()` 숫자로 변경한다. `enum`의 oridnal을 저장하는 것은 추후 해당 `enum`의 순서 변경이 생기면 버그가 되기 때문에 기본적으로는 해서는 안된다. 정말 필요한지 생각해보고 부득이한 경우에만 DB에 ordinal을 저장해야 한다.
 
 ## FreemarkerDynamicQlBuilderFactory
-`FreemarkerDynamicQlBuilderFactory`를 통해 `FreemarkerDynamicQlBuilder` 객체를 생성할 때 줄 수 있는 옵션들을 살펴본다.
+`FreemarkerDynamicQlBuilderFactory` create `FreemarkerDynamicQlBuilder` instance with the following options.
 
 * `qlDirectivePrefix("string")` : set custom directives' prefix like `<@ql.trim>` and etc. `ql` is the default value. You cannot add this value as a key to the template dataModel Map.
 * `paramMethodName("string")` : set `${param()}`'s `param` name. `param` is the default value. You cannot add this value as a key to the template dataModel Map.
@@ -331,4 +331,4 @@ ${param(areYouReady, "booleanToYN")}
 * `addParameterConverter("converterName", ParameterConverter)` : register a parameter converter.
 * `addAllParameterConverters(Map<String, ParameterConverter>)` : register all parameter converters.
 * `clearParameterConverters()` : remove all registered parameter converters.
-* `getFreemarkerDynamicQlBuilder()` : build `FreemarkerDynamicQlBuilder` instance.
+* `getFreemarkerDynamicQlBuilder()` : create `FreemarkerDynamicQlBuilder` instance.
