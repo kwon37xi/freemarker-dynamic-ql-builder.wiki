@@ -249,15 +249,16 @@ UPDATE sometable
 ### `<@ql.trim>`
 `<@ql.trim>` is the same as MyBatis' `<trim>`. 
 
-* Basically, this will remove trim the contents string(removing heading/tailing spaces).
-* `prefix="str"` : If the result of trim is NOT EMPTY, prefix "str" to the contents.
+* Basically, this trims the body string(removing heading/tailing spaces).
+* If the result of trimming is EMPTY, it will return just empty string.
+* `prefix="str"` : If the result of trimming is NOT EMPTY, prefix "str" to the contents.
 * `suffix="str"` : If the result of trim is NOT EMPTY, suffix "str" to the contents.
-* `prefixOverrides=["str1", "str2", ...]` : trim 결과가 공백이 아닌 문자열을 포함할 경우, 생성된 문자열의 맨 앞에 배열로 지정된 문자열들 중 하나가 나오면 이를 삭제한다. 첫번째 매칭만 삭제한다.
-* `suffixOverrides=["str1", "str2", ...]` : trim 결과가 공백이 아닌 문자열을 포함할 경우, 생성된 문자열의 맨 뒤에 배열로 지정된 문자열들 중 하나가 나오면 이를 삭제한다. 첫번째 매칭만 삭제한다.
+* `prefixOverrides=["str1", "str2", ...]` : If the result of trimming is NOT EMPTY, one of the first appearing parameter string in the head of the result will be removed.
+* `suffixOverrides=["str1", "str2", ...]` : If the result of trimming is NOT EMPTY, one of the first appearing parameter string in the tail of the result will be removed.
 
-예제는 `<@ql.where>`와 `<@ql.set>` 참조.
+You can refer to the examples of `<@ql.where>` and `<@ql.set>`.
 
-### IN 절의 처리
+### building `IN` clause
 MyBatis에는 `foreach` 구문이 있는데, Freemarker는 이미 이와 같은 역할을 할 수 있는 훨씬 더 유연한 지시자가 존재한다. 그래서 `foreach`는 따로 만들지 않고 다음과 같이 구현하면 된다. 
 
 `userIds = new int[] {1,2,3,4,5}` 라고 할 때,
