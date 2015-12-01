@@ -251,17 +251,17 @@ UPDATE sometable
 
 * Basically, this trims the body string(removing heading/tailing spaces).
 * If the result of trimming is EMPTY, it will return just empty string.
-* `prefix="str"` : If the result of trimming is NOT EMPTY, prefix "str" to the contents.
-* `suffix="str"` : If the result of trim is NOT EMPTY, suffix "str" to the contents.
-* `prefixOverrides=["str1", "str2", ...]` : If the result of trimming is NOT EMPTY, one of the first appearing parameter string in the head of the result will be removed.
-* `suffixOverrides=["str1", "str2", ...]` : If the result of trimming is NOT EMPTY, one of the first appearing parameter string in the tail of the result will be removed.
+* `prefix="str"` : If the result of trimming is NOT EMPTY, prefix "str" to the result.
+* `suffix="str"` : If the result of trim is NOT EMPTY, suffix "str" to the result.
+* `prefixOverrides=["str1", "str2", ...]` : If the result of trimming is NOT EMPTY, the first appearing parameter string in the head of the result will be removed.
+* `suffixOverrides=["str1", "str2", ...]` : If the result of trimming is NOT EMPTY, the first appearing parameter string in the tail of the result will be removed.
 
 You can refer to the examples of `<@ql.where>` and `<@ql.set>`.
 
 ### building `IN` clause
-MyBatis에는 `foreach` 구문이 있는데, Freemarker는 이미 이와 같은 역할을 할 수 있는 훨씬 더 유연한 지시자가 존재한다. 그래서 `foreach`는 따로 만들지 않고 다음과 같이 구현하면 된다. 
+MyBatis has `foreach` directive, but I don't add this kind custom directive because Freemarker already has more flexible directives. You can build `IN` clause like the following,
 
-`userIds = new int[] {1,2,3,4,5}` 라고 할 때,
+When you have `userIds = new int[] {1,2,3,4,5}`,
 
 ```sql
 WHERE
@@ -271,22 +271,24 @@ user_id in (<#items as userId>${param(userId)}<#sep>,</#sep></#items>)
 user_id IS NOT NULL
 </#list>
 ```
-`userIds`에 값이 존재하면 다음과 같이 된다.
+if `userIds` has values,
 ```sql
 WHERE
 user_id in (?, ?, ?, ?, ?)
 ```
 
-`userIds`가 `null`이거나 빈 List 혹은 배열이면 `<#else>` 구문뒤가 실행된다.
+if `userIds` is null or empty List/array, the `<#else>` will be processed.
 ```SQL
 WHERE
 user_id IS NOT NULL
 ```
-물론 `<#else>`는 생략 가능하다. 
-자세한 것은 프리마커 문서를 참조한다.
+`<#else>` can be omitted.
+
+Please refer to [the freemarker document](http://freemarker.incubator.apache.org/docs/ref_directive_list.html).
 
 ## ParameterConverter
-`ParameterConverter`는 파라미터 객체의 값을 다른 타입 혹은 값으로 변경하는 기능을 한다.
+
+`ParameterConverter` converts one parameter value to another type or value.
 
 객체를 쿼리의 파라미터로 넘길 때 때로는 Java 의 객체 Type과 DB의 Column Type이 다른 경우가 있다.
 
