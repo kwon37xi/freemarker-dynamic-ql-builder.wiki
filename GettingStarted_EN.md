@@ -324,11 +324,11 @@ ${param(areYouReady, "booleanToYN")}
 ## FreemarkerDynamicQlBuilderFactory
 `FreemarkerDynamicQlBuilderFactory`를 통해 `FreemarkerDynamicQlBuilder` 객체를 생성할 때 줄 수 있는 옵션들을 살펴본다.
 
-* `qlDirectivePrefix("문자열")` : `<@ql.trim>` 등의 사용자 정의 지시자의 prefix를 지정한다. 기본값은 `ql`이다. 템플릿 생성 dataModel Map에 여기 지정된 값을 Key로 하는 데이터는 넣을 수 없다.
-* `paramMethodName("문자열")` : `${param()}`의 `param` 이름을 원하는 대로 지정한다. 기본값은 `param`이다. 템플릿 생성 dataModel Map에 여기 지정된 값을 Key로 하는 데이터는 넣을 수 없다.
-* `queryTemplateNamePostfix("문자열")` : 프리마커 템플릿 파일을 찾을 때 뒤에 붙을 확장자를 지정한다. 기본값은 `.ql.ftl`이다. 템플릿 이름 지정시 이 부분은 빼고 지정한다.
-* `templateModelObjectUnwrapper(TemplateModelObjectUnwrapper객체)` : `${param()}`을 호출하면 Freemarker는 실제 값 객체가 아닌 Freemarker 전용 `TemplateModel`이라는 인터페이스를 구현한 객체로 감싸서 값을 넘겨 준다. 여기서 실제 값을 구할 수 있는 `Unwrapper`를 직접 지정할 수 있다. 기본값은 `TemplateModelObjectUnwrapperDefaultImpl`이다. 기본값을 그냥 두는 것이 좋다.
-* `addParameterConverter("컨버터이름", ParameterConverter객체)` : ParameterConverter를 등록한다.
-* `addAllParameterConverters(Map<String, ParameterConverter>객체)` : 한번에 모든 ParameterConverter를 등록한다.
-* `clearParameterConverters()` : 등록된 모든 ParameterConverter를 삭제한다.
-* `getFreemarkerDynamicQlBuilder()` : 설정에 따라 `FreemarkerDynamicQlBuilder` 객체를 생성한다.
+* `qlDirectivePrefix("string")` : set custom directives' prefix like `<@ql.trim>` and etc. `ql` is the default value. You cannot add this value as a key to the template dataModel Map.
+* `paramMethodName("string")` : set `${param()}`'s `param` name. `param` is the default value. You cannot add this value as a key to the template dataModel Map.
+* `queryTemplateNamePostfix("string")` : set the freemarker template file's default extension. `.ql.ftl` is the default value. When you call `buildQuery("templateName", dataModel)`, you must not suffix this extension to the template name argument.
+* `templateModelObjectUnwrapper(TemplateModelObjectUnwrapper)` : When you call `${param()}`, Freemarker gives the value wrapped with a `TemplateModel` instance. `TemplateModelObjectUnwrapper` unwraps the value. `TemplateModelObjectUnwrapperDefaultImpl` is the default value. I recommend the default.
+* `addParameterConverter("converterName", ParameterConverter)` : register a parameter converter.
+* `addAllParameterConverters(Map<String, ParameterConverter>)` : register all parameter converters.
+* `clearParameterConverters()` : remove all registered parameter converters.
+* `getFreemarkerDynamicQlBuilder()` : build `FreemarkerDynamicQlBuilder` instance.
