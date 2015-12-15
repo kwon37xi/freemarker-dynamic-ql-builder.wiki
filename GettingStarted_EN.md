@@ -290,9 +290,9 @@ Please refer to [the freemarker document](http://freemarker.incubator.apache.org
 
 `ParameterConverter` converts one parameter value to another type or value.
 
-객체를 쿼리의 파라미터로 넘길 때 때로는 Java 의 객체 Type과 DB의 Column Type이 다른 경우가 있다.
+Sometimes, a query parameter java object's type and a DB column's type are different.
 
-예를들면 Java Date 객체이지만 DB Column은 `2015/12/25` 같은 형태의 문자열일 수도 있고, Java Enum을 문자 혹은 숫자로 저장하고 싶거나, Boolean을 `Y|N` 혹은 `T|F` 로 저장할 때도 있다.
+For ecample, the query parameter is `java.util.Date` but DB column is varchar like `2015-12-25` or Java's Enum query parameters must be saved as ordinal or string or boolean query parameters must be converted to `Y|N`/`T\F`.
 
 혹은 동일 객체라 하더라도 데이터의 값을 변경하길 원할 때도 있다. 예를들면 `Date`객체이지만 어떨 때는 날짜 부분만, 어떨 때는 시간 부분만 파라미터로 넘겨야 할 때도 있다.
 
