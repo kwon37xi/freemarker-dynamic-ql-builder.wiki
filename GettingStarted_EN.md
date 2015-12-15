@@ -292,11 +292,12 @@ Please refer to [the freemarker document](http://freemarker.incubator.apache.org
 
 Sometimes, a query parameter java object's type and a DB column's type are different.
 
-For ecample, the query parameter is `java.util.Date` but DB column is varchar like `2015-12-25` or Java's Enum query parameters must be saved as ordinal or string or boolean query parameters must be converted to `Y|N`/`T\F`.
+For example, the query parameter is `java.util.Date` but DB column is varchar like `2015-12-25` or Java's Enum query parameters must be saved as ordinal or string or boolean query parameters must be converted to `Y|N`/`T\F`.
 
-혹은 동일 객체라 하더라도 데이터의 값을 변경하길 원할 때도 있다. 예를들면 `Date`객체이지만 어떨 때는 날짜 부분만, 어떨 때는 시간 부분만 파라미터로 넘겨야 할 때도 있다.
+Or eventhough the types are the same, sometime the value must be changed. For example, when you `java.util.Date` object, you may want to save only the date part or only the time part.
 
-이러한 역할을 하는 객체 변환기를 `kr.pe.kwonnam.freemarkerdynamicqlbuilder.paramconverter.ParameterConverter` 인터페이스를 구현하여 만들고 `FreemarkerDynamicQlBuilder` 생성 설정시에 등록해주면,
+You can implement `kr.pe.kwonnam.freemarkerdynamicqlbuilder.paramconverter.ParameterConverter` interface to make parameter object converters and register them to `FreemarkerDynamicQlBuilder`.
+
 ```java
 FreemarkerDynamicQlBuilder dynamicQlBuilder = 
     new FreemarkerDynamicQlBuilderFactory(freemarkerConfiguration)
@@ -305,21 +306,21 @@ FreemarkerDynamicQlBuilder dynamicQlBuilder =
 		// ....
         .getFreemarkerDynamicQlBuilder();
 ```
-이제 템플릿에서 다음처럼 `${param(변수,"parameterConverterName")}` 으로 호출해주면 변수가 컨버터를 거쳐 변환된 상태로 파라미터 목록에 저장되게 된다.
+Then you can call like `${param(variable,"parameterConverterName")}` in query templates, the variable will be converted by the converter.
 ```
 ${param(today, "dateToString")}
 ${param(areYouReady, "booleanToYN")}
 ==>
 ["2015-12-25 13:21:31", "Y"]
 ```
-기본적으로 이미 다음과 같은 `ParameterConverter`들을 미리 만들어 두었다. 객체를 생성하여 등록만 해주면 사용할 수 있다.
-* `BooleanToNumberParameterConverter` : `boolean`을 숫자로 변경한다.
-* `BooleanToStringParameterConverter` : `boolean`을 문자열로 변경한다.
-* `DateToSqlDateParameterConverter` : `java.util.Date`를 `java.sql.Date` 타입으로 변경한다. 날짜 부분만 저장한다.
-* `DateToSqlTimeParameterConverter` : `java.util.Date`를 `java.sql.Time` 타입으로 변경한다. 시간 부분만 저장한다.
-* `DateToStringParameterConverter` : `java.util.Date`를 문자열로 변경한다. 문자열 포맷을 지정해줘야 한다.
-* `EnumToNameParameterConverter` : `enum`을 해당 `name()` 문자열로 변경한다.
-* `EnumToOrdinalParameterConverter` : `enum`을 해당 `ordinal()` 숫자로 변경한다. `enum`의 oridnal을 저장하는 것은 추후 해당 `enum`의 순서 변경이 생기면 버그가 되기 때문에 기본적으로는 해서는 안된다. 정말 필요한지 생각해보고 부득이한 경우에만 DB에 ordinal을 저장해야 한다.
+Basically the following `ParameterConverter`s are available. You can use them after instantiating and registering to the `FreemarkerDynamicQlBuilder` instance.
+* `BooleanToNumberParameterConverter` : `boolean` to number.
+* `BooleanToStringParameterConverter` : `boolean` to String.
+* `DateToSqlDateParameterConverter` : `java.util.Date` to `java.sql.Date`. Only date part is saved.
+* `DateToSqlTimeParameterConverter` : `java.util.Date` to `java.sql.Time`. Only time part is saved.
+* `DateToStringParameterConverter` : `java.util.Date` to String through a date format.
+* `EnumToNameParameterConverter` : `enum` to the enum's name().
+* `EnumToOrdinalParameterConverter` : `enum` to the enum's `ordinal()`. I DO NOT recommend saving ordinals.
 
 ## FreemarkerDynamicQlBuilderFactory
 `FreemarkerDynamicQlBuilderFactory` create `FreemarkerDynamicQlBuilder` instance with the following options.
