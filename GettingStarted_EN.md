@@ -306,7 +306,7 @@ FreemarkerDynamicQlBuilder dynamicQlBuilder =
 		// ....
         .getFreemarkerDynamicQlBuilder();
 ```
-Then you can call like `${param(variable,"parameterConverterName")}` in query templates, the variable will be converted by the converter.
+Then you can call like `${param(variable,"parameterConverterName")}` in query templates, the variable will be converted by the specified converter.
 ```
 ${param(today, "dateToString")}
 ${param(areYouReady, "booleanToYN")}
